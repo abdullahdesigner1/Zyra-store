@@ -1,0 +1,86 @@
+backend: {name: github, repo: __REPO__, branch: main}
+media_folder: static/uploads
+public_folder: /uploads
+media_libraries:
+  default:
+    config:
+      transformations:
+        raster_image: {format: webp, quality: 82, width: 1600, height: 1600}
+slug: {encoding: ascii, clean_accents: true}
+collections:
+  - name: products
+    label: Products
+    label_singular: Product
+    folder: content/products
+    create: true
+    delete: true
+    format: json
+    slug: "{{name}}"
+    fields:
+      - {name: name, label: Name, widget: string}
+      - {name: category, label: Category, widget: relation, collection: categories, value_field: "{{slug}}", search_fields: [name], display_fields: [name]}
+      - {name: short, label: Short description, widget: string, required: false}
+      - {name: description, label: Full description, widget: text, required: false}
+      - {name: image, label: Main image, widget: image, required: false}
+      - {name: gallery, label: Gallery, widget: image, multiple: true, required: false}
+      - {name: tags, label: Tags, widget: list, required: false}
+      - {name: featured, label: Featured, widget: boolean, default: false, required: false}
+      - {name: new, label: New arrival, widget: boolean, default: true, required: false}
+      - {name: visible, label: Visible on website, widget: boolean, default: true, required: false}
+      - {name: darazUrl, label: Daraz product link, widget: string, required: false}
+      - {name: added, label: Date added, widget: datetime, default: "{{now}}", required: false}
+      - {name: price, label: "Price Rs (only if no colours)", widget: number, value_type: int, min: 0, required: false}
+      - {name: sale_price, label: "Sale price (only if no colours)", widget: number, value_type: int, min: 0, required: false}
+      - {name: sku, label: "SKU (only if no colours)", widget: string, required: false}
+      - {name: in_stock, label: "In stock (only if no colours)", widget: boolean, default: true, required: false}
+      - name: colors
+        label: Colours and sizes
+        label_singular: Colour
+        widget: list
+        required: false
+        fields:
+          - {name: name, label: "Colour name (blank if only sizes)", widget: string, required: false}
+          - {name: images, label: Colour images, widget: image, multiple: true, required: false}
+          - name: sizes
+            label: Sizes
+            label_singular: Size
+            widget: list
+            fields:
+              - {name: size, label: "Size (blank if none)", widget: string, required: false}
+              - {name: price, label: Price Rs, widget: number, value_type: int, min: 0}
+              - {name: sale_price, label: Sale price, widget: number, value_type: int, min: 0, required: false}
+              - {name: sku, label: SKU, widget: string, required: false}
+              - {name: in_stock, label: In stock, widget: boolean, default: true, required: false}
+  - name: categories
+    label: Categories
+    label_singular: Category
+    folder: content/categories
+    create: true
+    delete: true
+    format: json
+    slug: "{{name}}"
+    fields:
+      - {name: name, label: Name, widget: string}
+      - {name: order, label: Order, widget: number, value_type: int, default: 10, required: false}
+      - {name: image, label: Image, widget: image, required: false}
+  - name: settings
+    label: Site settings
+    files:
+      - name: site
+        label: Site settings
+        file: content/settings/site.json
+        fields:
+          - {name: whatsapp, label: "WhatsApp number (923...)", widget: string}
+          - {name: phone, label: Number shown on site, widget: string}
+          - {name: support, label: Support text, widget: string}
+          - {name: daraz, label: Daraz store link, widget: string, required: false}
+          - {name: instagram, label: Instagram link, widget: string, required: false}
+          - {name: facebook, label: Facebook link, widget: string, required: false}
+          - {name: tiktok, label: TikTok link, widget: string, required: false}
+          - {name: youtube, label: YouTube link, widget: string, required: false}
+          - {name: hero_title, label: Banner heading, widget: string}
+          - {name: hero_text, label: Banner text, widget: string}
+          - {name: hero_image, label: Banner image, widget: image, required: false}
+          - {name: about, label: About text, widget: text}
+          - {name: delivery, label: Delivery text, widget: text}
+          - {name: returns, label: Returns text, widget: text}

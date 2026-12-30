@@ -1,0 +1,21 @@
+{
+  "name": "Sample Wallet",
+  "category": "accessories",
+  "short": "Sample product. Edit or delete it from the admin panel.",
+  "description": "This is sample content.",
+  "image": "/uploads/s-acc.svg",
+  "gallery": [],
+  "tags": [
+    "sample"
+  ],
+  "featured": true,
+  "new": true,
+  "visible": true,
+  "darazUrl": "",
+  "added": "2026-12-30T17:15:37.823Z",
+  "price": 1500,
+  "sale_price": 1200,
+  "sku": "SMP-WAL",
+  "in_stock": true,
+  "colors": []
+}

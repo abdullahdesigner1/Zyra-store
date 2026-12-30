@@ -1,0 +1,8 @@
+const fs=require('fs');const w=(f,d)=>fs.writeFileSync(f,JSON.stringify(d,null,2));
+['Men','Ladies','Accessories'].forEach((n,i)=>w(`content/categories/${n.toLowerCase()}.json`,{name:n,order:i+1}));
+const pic=(f,t,bg)=>{fs.writeFileSync(`static/uploads/${f}.svg`,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000"><rect width="800" height="1000" fill="${bg}"/><text x="400" y="480" font-family="Georgia,serif" font-size="56" fill="#faf7f0" text-anchor="middle">SAMPLE</text><text x="400" y="560" font-family="Georgia,serif" font-size="36" fill="#faf7f0" text-anchor="middle">${t}</text></svg>`);return`/uploads/${f}.svg`};
+const base=(name,category,image)=>({name,category,short:'Sample product. Edit or delete it from the admin panel.',description:'This is sample content.',image,gallery:[],tags:['sample'],featured:true,new:true,visible:true,darazUrl:'',added:new Date().toISOString()});
+const col=(name,image,p,p2)=>({name,images:[image],sizes:[{size:'M',price:p,sku:`SMP-${name}-M`,in_stock:true},{size:'L',price:p2,sku:`SMP-${name}-L`,in_stock:name!=='Black'}]});
+w('content/products/sample-mens-kurta.json',{...base('Sample Men’s Kurta','men',pic('s-men','Kurta','#264a55')),colors:[col('White',pic('s-men-w','White kurta','#777d7c'),3000,3200),col('Black',pic('s-men-b','Black kurta','#222'),3100,3300)]});
+w('content/products/sample-ladies-suit.json',{...base('Sample Ladies Suit','ladies',pic('s-lad','Suit','#6b3440')),colors:[col('Maroon',pic('s-lad-m','Maroon suit','#6b2435'),4500,4700),col('Green',pic('s-lad-g','Green suit','#1d5044'),4600,4800)]});
+w('content/products/sample-wallet.json',{...base('Sample Wallet','accessories',pic('s-acc','Wallet','#6a5432')),price:1500,sale_price:1200,sku:'SMP-WAL',in_stock:true,colors:[]});

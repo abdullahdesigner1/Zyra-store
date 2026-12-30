@@ -1,0 +1,58 @@
+{
+  "name": "Sample Men’s Kurta",
+  "category": "men",
+  "short": "Sample product. Edit or delete it from the admin panel.",
+  "description": "This is sample content.",
+  "image": "/uploads/s-men.svg",
+  "gallery": [],
+  "tags": [
+    "sample"
+  ],
+  "featured": true,
+  "new": true,
+  "visible": true,
+  "darazUrl": "",
+  "added": "2026-12-30T17:15:37.823Z",
+  "colors": [
+    {
+      "name": "White",
+      "images": [
+        "/uploads/s-men-w.svg"
+      ],
+      "sizes": [
+        {
+          "size": "M",
+          "price": 3000,
+          "sku": "SMP-White-M",
+          "in_stock": true
+        },
+        {
+          "size": "L",
+          "price": 3200,
+          "sku": "SMP-White-L",
+          "in_stock": true
+        }
+      ]
+    },
+    {
+      "name": "Black",
+      "images": [
+        "/uploads/s-men-b.svg"
+      ],
+      "sizes": [
+        {
+          "size": "M",
+          "price": 3100,
+          "sku": "SMP-Black-M",
+          "in_stock": true
+        },
+        {
+          "size": "L",
+          "price": 3300,
+          "sku": "SMP-Black-L",
+          "in_stock": false
+        }
+      ]
+    }
+  ]
+}

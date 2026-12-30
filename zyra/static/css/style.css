@@ -1,0 +1,41 @@
+:root{--em:#03363b;--gold:#e9dbb9;--ink:#17292a;--bg:#faf7f0;--line:#ddd4c0;--mute:#596766}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Jost,system-ui,sans-serif;overflow-wrap:anywhere}
+h1,h2,.cname,.brand span{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.2}
+h1{font-size:clamp(2rem,5vw,3.6rem);margin:0 0 16px}h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 24px}
+a{color:inherit;transition:color .2s,background .2s}img{max-width:100%;display:block}a:hover{color:#80621d}
+:focus-visible{outline:3px solid #a8842f;outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:9}
+.wrap{width:min(1280px,100% - 32px);margin:0 auto}section.wrap{padding:clamp(40px,7vw,88px) 0 0}main{min-height:60vh;padding-bottom:72px}
+.top{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:center;align-items:center;background:var(--em);color:var(--gold);font-size:13px;padding:6px 12px}
+.topbtn{border:1px solid var(--gold);padding:0 12px;text-decoration:none}
+.nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:24px;padding:10px clamp(16px,3vw,40px);background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:26px;letter-spacing:.12em}
+.nav nav{display:flex;gap:20px;flex:1;flex-wrap:wrap}.nav nav a{text-decoration:none}
+input,select,textarea,button{font:inherit;color:inherit;padding:10px 12px;border:1px solid var(--line);background:#fff;border-radius:2px;min-width:0}
+button{cursor:pointer}button[aria-pressed=true]{background:var(--em);color:var(--gold);border-color:var(--em)}
+.search{display:flex;gap:4px}.search input{flex:1;width:100%}.menubtn{display:none;margin-left:auto}
+.menu{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(320px,88vw);border:0;padding:20px;background:var(--bg);overflow:auto}
+.menu[open]{display:flex;flex-direction:column;gap:14px}.menu>*{flex-shrink:0}.menu::backdrop{background:#0119}body:has(.menu[open]){overflow:hidden}
+.btn{display:inline-block;background:var(--em);color:var(--gold);border:1px solid var(--em);padding:12px 24px;text-align:center;text-decoration:none;margin:0 8px 12px 0}
+.btn:hover{background:#0a4d52;color:#fff}.btn.line{background:transparent;color:var(--em)}.btn.line:hover{background:var(--gold)}
+.btn.gold{background:var(--gold);color:var(--em);border-color:var(--gold)}
+.hero{background:#02343a;color:var(--gold);display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.hero>div{padding:40px clamp(16px,6vw,96px)}.hero>img{width:100%;height:clamp(300px,45vw,620px);object-fit:cover}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,calc(50% - 8px)),1fr));gap:32px 16px}
+.card{display:flex;flex-direction:column;text-decoration:none;gap:4px}
+.ph{display:grid;place-items:center;aspect-ratio:4/5;overflow:hidden;background:#efe9dc;margin-bottom:8px}
+.ph img{width:100%;height:100%;min-height:0;object-fit:cover;transition:transform .5s}.noimg{color:var(--mute);letter-spacing:.2em}
+@media(hover:hover){.card:hover img{transform:scale(1.04)}}
+.cname{font-size:1.3rem}s,em{color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px}
+.tools{display:flex;flex-wrap:wrap;gap:8px}.tools input{flex:1 1 220px}.tools .btn{margin:0}
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#more{display:block;margin:32px auto 0}
+.product{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;padding-top:40px;align-items:start}
+.price{font-size:1.5rem}#thumbs,#colors,#sizes{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+#thumbs button{width:72px;height:90px;padding:2px}#thumbs img{width:100%;height:100%;object-fit:cover}#colors span,#sizes span{width:100%}
+label{display:block;margin:0 0 12px}label input,label textarea{display:block;width:100%}label input{max-width:120px}
+footer{background:var(--em);color:var(--gold);padding:48px 0}footer a{display:block;text-decoration:none;padding:3px 0}footer a:hover{color:#fff}footer h2{font-size:1.3rem;margin-bottom:8px}.flogo{width:180px}
+@media(max-width:1023px){.nav nav,.nav>.search{display:none}.menubtn{display:block}}
+@media(max-width:700px){.hero,.product{grid-template-columns:minmax(0,1fr);gap:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

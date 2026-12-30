@@ -1,0 +1,58 @@
+{
+  "name": "Sample Ladies Suit",
+  "category": "ladies",
+  "short": "Sample product. Edit or delete it from the admin panel.",
+  "description": "This is sample content.",
+  "image": "/uploads/s-lad.svg",
+  "gallery": [],
+  "tags": [
+    "sample"
+  ],
+  "featured": true,
+  "new": true,
+  "visible": true,
+  "darazUrl": "",
+  "added": "2026-12-30T17:15:37.823Z",
+  "colors": [
+    {
+      "name": "Maroon",
+      "images": [
+        "/uploads/s-lad-m.svg"
+      ],
+      "sizes": [
+        {
+          "size": "M",
+          "price": 4500,
+          "sku": "SMP-Maroon-M",
+          "in_stock": true
+        },
+        {
+          "size": "L",
+          "price": 4700,
+          "sku": "SMP-Maroon-L",
+          "in_stock": true
+        }
+      ]
+    },
+    {
+      "name": "Green",
+      "images": [
+        "/uploads/s-lad-g.svg"
+      ],
+      "sizes": [
+        {
+          "size": "M",
+          "price": 4600,
+          "sku": "SMP-Green-M",
+          "in_stock": true
+        },
+        {
+          "size": "L",
+          "price": 4800,
+          "sku": "SMP-Green-L",
+          "in_stock": true
+        }
+      ]
+    }
+  ]
+}
