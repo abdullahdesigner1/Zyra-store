@@ -1,4 +1,4 @@
-backend: {name: github, repo: __REPO__, branch: main}
+backend: {name: github, repo: abdullahdesigner1/Zyra-store, branch: main}
 media_folder: static/uploads
 public_folder: /uploads
 media_libraries:
